@@ -1,0 +1,428 @@
+
+Setting environment for using XAMPP for Windows.
+student@LAB7PC30 d:\xampp
+# mysql --host=localhost --user=root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 100
+Server version: 10.4.27-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show database
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'database' at line 1
+MariaDB [(none)]> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'database' at line 1
+MariaDB [(none)]> show databases;
++----------------------+
+| Database             |
++----------------------+
+| 10119095_dbpegawai   |
+| 10122249_dbpenjualan |
+| 10124039             |
+| db_iful1             |
+| dbakademik_10122464  |
+| hobimahasiswa        |
+| if4caly              |
+| if5_10124194         |
+| if6bat               |
+| if7                  |
+| information_schema   |
+| mysql                |
+| performance_schema   |
+| perpustakaan         |
+| phpmyadmin           |
+| superhero            |
+| test                 |
+| tokobuku             |
+| world                |
++----------------------+
+19 rows in set (0.001 sec)
+
+MariaDB [(none)]> cls
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'cls' at line 1
+MariaDB [(none)]> use if7
+Database changed
+MariaDB [if7]> show tables;
++---------------+
+| Tables_in_if7 |
++---------------+
+| barang        |
++---------------+
+1 row in set (0.000 sec)
+
+MariaDB [if7]> select * from barang
+    -> ;
++------+------------+---------+------+
+| KODE | NAMABARANG | HARGA   | STOK |
++------+------------+---------+------+
+| B001 | PRINTER    | 1000000 |    3 |
+| B002 | LAPTOP     | 5000000 |   10 |
+| B003 | MONITOR    | 2000000 |    5 |
+| B004 | KEYBOARD   |  150000 |   20 |
+| B005 | MOUSE      |  200000 |    7 |
++------+------------+---------+------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang from barang;
++------------+
+| namabarang |
++------------+
+| PRINTER    |
+| LAPTOP     |
+| MONITOR    |
+| KEYBOARD   |
+| MOUSE      |
++------------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang from barang where barang.kode = b001;
+ERROR 1054 (42S22): Unknown column 'b001' in 'where clause'
+MariaDB [if7]> select namabarang from barang where barang.kode = B001;
+ERROR 1054 (42S22): Unknown column 'B001' in 'where clause'
+MariaDB [if7]> select namabarang from barang where barang.kode = "B001";
++------------+
+| namabarang |
++------------+
+| PRINTER    |
++------------+
+1 row in set (0.000 sec)
+
+MariaDB [if7]> select namabarang from barang where barang.kode = "B001";
++------------+
+| namabarang |
++------------+
+| PRINTER    |
++------------+
+1 row in set (0.000 sec)
+
+MariaDB [if7]> select nambarang, harga, stok from barang
+    -> ;
+ERROR 1054 (42S22): Unknown column 'nambarang' in 'field list'
+MariaDB [if7]> select namabarang, harga, stok from barang;
++------------+---------+------+
+| namabarang | harga   | stok |
++------------+---------+------+
+| PRINTER    | 1000000 |    3 |
+| LAPTOP     | 5000000 |   10 |
+| MONITOR    | 2000000 |    5 |
+| KEYBOARD   |  150000 |   20 |
+| MOUSE      |  200000 |    7 |
++------------+---------+------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok from barang;
++------------+---------+------+------------+
+| namabarang | harga   | stok | harga*stok |
++------------+---------+------+------------+
+| PRINTER    | 1000000 |    3 |    3000000 |
+| LAPTOP     | 5000000 |   10 |   50000000 |
+| MONITOR    | 2000000 |    5 |   10000000 |
+| KEYBOARD   |  150000 |   20 |    3000000 |
+| MOUSE      |  200000 |    7 |    1400000 |
++------------+---------+------+------------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total from barang;
++------------+---------+------+----------+
+| namabarang | harga   | stok | total    |
++------------+---------+------+----------+
+| PRINTER    | 1000000 |    3 |  3000000 |
+| LAPTOP     | 5000000 |   10 | 50000000 |
+| MONITOR    | 2000000 |    5 | 10000000 |
+| KEYBOARD   |  150000 |   20 |  3000000 |
+| MOUSE      |  200000 |    7 |  1400000 |
++------------+---------+------+----------+
+5 rows in set (0.001 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total from barang where barang.kode = "B001";
++------------+---------+------+---------+
+| namabarang | harga   | stok | total   |
++------------+---------+------+---------+
+| PRINTER    | 1000000 |    3 | 3000000 |
++------------+---------+------+---------+
+1 row in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, total * 0.1 as PAJAK10% from barang;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '% from barang' at line 1
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, total * 0.1 as "PAJAK10%" from barang;
+ERROR 1054 (42S22): Unknown column 'total' in 'field list'
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%" from barang;
++------------+---------+------+----------+-----------+
+| namabarang | harga   | stok | total    | PAJAK10%  |
++------------+---------+------+----------+-----------+
+| PRINTER    | 1000000 |    3 |  3000000 |  300000.0 |
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 |
+| KEYBOARD   |  150000 |   20 |  3000000 |  300000.0 |
+| MOUSE      |  200000 |    7 |  1400000 |  140000.0 |
++------------+---------+------+----------+-----------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga *  from barang;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from barang' at line 1
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga *  from barang
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from barang' at line 1
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang;
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| PRINTER    | 1000000 |    3 |  3000000 |  300000.0 |  3300000.0 |
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 | 55000000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
+| KEYBOARD   |  150000 |   20 |  3000000 |  300000.0 |  3300000.0 |
+| MOUSE      |  200000 |    7 |  1400000 |  140000.0 |  1540000.0 |
++------------+---------+------+----------+-----------+------------+
+5 rows in set (0.001 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang;
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| PRINTER    | 1000000 |    3 |  3000000 |  300000.0 |  3300000.0 |
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 | 55000000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
+| KEYBOARD   |  150000 |   20 |  3000000 |  300000.0 |  3300000.0 |
+| MOUSE      |  200000 |    7 |  1400000 |  140000.0 |  1540000.0 |
++------------+---------+------+----------+-----------+------------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang;
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| PRINTER    | 1000000 |    3 |  3000000 |  300000.0 |  3300000.0 |
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 | 55000000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
+| KEYBOARD   |  150000 |   20 |  3000000 |  300000.0 |  3300000.0 |
+| MOUSE      |  200000 |    7 |  1400000 |  140000.0 |  1540000.0 |
++------------+---------+------+----------+-----------+------------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> help
+
+General information about MariaDB can be found at
+http://mariadb.org
+
+List of all client commands:
+Note that all text commands must be first on line and end with ';'
+?         (\?) Synonym for `help'.
+clear     (\c) Clear the current input statement.
+connect   (\r) Reconnect to the server. Optional arguments are db and host.
+delimiter (\d) Set statement delimiter.
+edit      (\e) Edit command with $EDITOR.
+ego       (\G) Send command to MariaDB server, display result vertically.
+exit      (\q) Exit mysql. Same as quit.
+go        (\g) Send command to MariaDB server.
+help      (\h) Display this help.
+nopager   (\n) Disable pager, print to stdout.
+notee     (\t) Don't write into outfile.
+pager     (\P) Set PAGER [to_pager]. Print the query results via PAGER.
+print     (\p) Print current command.
+prompt    (\R) Change your mysql prompt.
+quit      (\q) Quit mysql.
+rehash    (\#) Rebuild completion hash.
+source    (\.) Execute an SQL script file. Takes a file name as an argument.
+status    (\s) Get status information from the server.
+system    (\!) Execute a system shell command.
+tee       (\T) Set outfile [to_outfile]. Append everything into given outfile.
+use       (\u) Use another database. Takes database name as argument.
+charset   (\C) Switch to another charset. Might be needed for processing binlog with multi-byte charsets.
+warnings  (\W) Show warnings after every statement.
+nowarning (\w) Don't show warnings after every statement.
+
+For server side help, type 'help contents'
+
+MariaDB [if7]> \c
+MariaDB [if7]> \s
+--------------
+mysql  Ver 15.1 Distrib 10.4.27-MariaDB, for Win64 (AMD64), source revision 0946c99e7d6f7ac9dfcf3e60dae6ae85161d5ef2
+
+Connection id:          100
+Current database:       if7
+Current user:           root@localhost
+SSL:                    Not in use
+Current pager:          stdout
+Using outfile:          ''
+Using delimiter:        ;
+Server:                 MariaDB
+Server version:         10.4.27-MariaDB mariadb.org binary distribution
+Protocol version:       10
+Connection:             localhost via TCP/IP
+Server characterset:    utf8mb4
+Db     characterset:    utf8mb4
+Client characterset:    utf8mb4
+Conn.  characterset:    utf8mb4
+TCP port:               3306
+Uptime:                 57 min 51 sec
+
+Threads: 6  Questions: 1143  Slow queries: 0  Opens: 23  Flush tables: 1  Open tables: 16  Queries per second avg: 0.329
+--------------
+
+MariaDB [if7]> help
+
+General information about MariaDB can be found at
+http://mariadb.org
+
+List of all client commands:
+Note that all text commands must be first on line and end with ';'
+?         (\?) Synonym for `help'.
+clear     (\c) Clear the current input statement.
+connect   (\r) Reconnect to the server. Optional arguments are db and host.
+delimiter (\d) Set statement delimiter.
+edit      (\e) Edit command with $EDITOR.
+ego       (\G) Send command to MariaDB server, display result vertically.
+exit      (\q) Exit mysql. Same as quit.
+go        (\g) Send command to MariaDB server.
+help      (\h) Display this help.
+nopager   (\n) Disable pager, print to stdout.
+notee     (\t) Don't write into outfile.
+pager     (\P) Set PAGER [to_pager]. Print the query results via PAGER.
+print     (\p) Print current command.
+prompt    (\R) Change your mysql prompt.
+quit      (\q) Quit mysql.
+rehash    (\#) Rebuild completion hash.
+source    (\.) Execute an SQL script file. Takes a file name as an argument.
+status    (\s) Get status information from the server.
+system    (\!) Execute a system shell command.
+tee       (\T) Set outfile [to_outfile]. Append everything into given outfile.
+use       (\u) Use another database. Takes database name as argument.
+charset   (\C) Switch to another charset. Might be needed for processing binlog with multi-byte charsets.
+warnings  (\W) Show warnings after every statement.
+nowarning (\w) Don't show warnings after every statement.
+
+For server side help, type 'help contents'
+
+MariaDB [if7]> Bye
+
+student@LAB7PC30 d:\xampp
+# mysql --host=localhost --user=root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 139
+Server version: 10.4.27-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use if7
+Database changed
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang;
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| PRINTER    | 1000000 |    3 |  3000000 |  300000.0 |  3300000.0 |
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 | 55000000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
+| KEYBOARD   |  150000 |   20 |  3000000 |  300000.0 |  3300000.0 |
+| MOUSE      |  200000 |    7 |  1400000 |  140000.0 |  1540000.0 |
++------------+---------+------+----------+-----------+------------+
+5 rows in set (0.000 sec)
+
+MariaDB [if7]> fdgdfgdf
+    -> dfgdfgdfg
+    -> fgdfgdf
+    ->
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'fdgdfgdf
+dfgdfgdfg
+fgdfgdf' at line 1
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang where harga >1000000;
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 | 55000000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
++------------+---------+------+----------+-----------+------------+
+2 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang where harga >1000000 and stock > 5;
+ERROR 1054 (42S22): Unknown column 'stock' in 'where clause'
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang where harga >1000000 and stok > 5;
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 | 55000000.0 |
++------------+---------+------+----------+-----------+------------+
+1 row in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang where harga >1000000 or stok > 5;
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| LAPTOP     | 5000000 |   10 | 50000000 | 5000000.0 | 55000000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
+| KEYBOARD   |  150000 |   20 |  3000000 |  300000.0 |  3300000.0 |
+| MOUSE      |  200000 |    7 |  1400000 |  140000.0 |  1540000.0 |
++------------+---------+------+----------+-----------+------------+
+4 rows in set (0.000 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang where namabarang like "M%";
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
+| MOUSE      |  200000 |    7 |  1400000 |  140000.0 |  1540000.0 |
++------------+---------+------+----------+-----------+------------+
+2 rows in set (0.001 sec)
+
+MariaDB [if7]> select namabarang, harga, stok, harga*stok as total, harga * stok * 0.1 as "PAJAK10%", harga * stok * 0.1 + harga * stok as totalbayar from barang where namabarang like "%R";
++------------+---------+------+----------+-----------+------------+
+| namabarang | harga   | stok | total    | PAJAK10%  | totalbayar |
++------------+---------+------+----------+-----------+------------+
+| PRINTER    | 1000000 |    3 |  3000000 |  300000.0 |  3300000.0 |
+| MONITOR    | 2000000 |    5 | 10000000 | 1000000.0 | 11000000.0 |
++------------+---------+------+----------+-----------+------------+
+2 rows in set (0.000 sec)
+
+MariaDB [if7]> select * from barang where nambarang like "%R";
+ERROR 1054 (42S22): Unknown column 'nambarang' in 'where clause'
+MariaDB [if7]> select * from barang where namabarang like "%R";
++------+------------+---------+------+
+| KODE | NAMABARANG | HARGA   | STOK |
++------+------------+---------+------+
+| B001 | PRINTER    | 1000000 |    3 |
+| B003 | MONITOR    | 2000000 |    5 |
++------+------------+---------+------+
+2 rows in set (0.000 sec)
+
+MariaDB [if7]> \c
+MariaDB [if7]> dsf\c
+MariaDB [if7]> \c
+MariaDB [if7]> select * from barang where namabarang like "%R";
++------+------------+---------+------+
+| KODE | NAMABARANG | HARGA   | STOK |
++------+------------+---------+------+
+| B001 | PRINTER    | 1000000 |    3 |
+| B003 | MONITOR    | 2000000 |    5 |
++------+------------+---------+------+
+2 rows in set (0.000 sec)
+
+MariaDB [if7]> select * from barang where namabarang like "%TO";
+Empty set (0.000 sec)
+
+MariaDB [if7]> select * from barang where namabarang like "TO%";
+Empty set (0.000 sec)
+
+MariaDB [if7]> select * from barang where namabarang like "%TO";
+Empty set (0.000 sec)
+
+MariaDB [if7]> select * from barang where namabarang like "*TO";
+Empty set (0.000 sec)
+
+MariaDB [if7]> select * from barang where namabarang like "%TO%";
++------+------------+---------+------+
+| KODE | NAMABARANG | HARGA   | STOK |
++------+------------+---------+------+
+| B002 | LAPTOP     | 5000000 |   10 |
+| B003 | MONITOR    | 2000000 |    5 |
++------+------------+---------+------+
+2 rows in set (0.000 sec)
+
+MariaDB [if7]>
